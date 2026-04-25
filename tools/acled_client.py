@@ -102,7 +102,23 @@ def query_acled(params: dict[str, Any], max_pages: int = 5) -> list[dict[str, An
             params=page_params,
             timeout=60,
         )
-        response.raise_for_status()
+
+        if not response.ok:
+            # Try to extract a meaningful ACLED error message from the JSON body
+            try:
+                err_body = response.json()
+                detail = err_body.get("message") or err_body.get("error") or err_body.get("error_description") or str(err_body)
+            except Exception:
+                detail = response.text[:300]
+            raise RuntimeError(
+                f"ACLED API returned HTTP {response.status_code}.\n"
+                f"Detail: {detail}\n\n"
+                "Common causes:\n"
+                "  • Consent not accepted — log in at https://acleddata.com and accept any prompts\n"
+                "  • Profile incomplete — fill in all required fields in myACLED\n"
+                "  • Account lacks API access group — contact access@acleddata.com"
+            )
+
         body = response.json()
 
         if body.get("status") != 200:
