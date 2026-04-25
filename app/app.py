@@ -89,11 +89,11 @@ if user_input:
     # Run pipeline
     with st.chat_message("assistant"):
         with st.spinner("Querying ACLED data and analysing…"):
-            logger.info("UI: received question — %s", user_input[:120])
+            logger.info(f"UI: received question — {user_input[:120]}")
             try:
                 state = run_pipeline(user_input)
             except Exception as exc:
-                logger.error("UI: pipeline raised uncaught exception: %s", exc)
+                logger.error(f"UI: pipeline raised uncaught exception: {exc}")
                 state = {
                     "answer": f"⚠️ Unexpected error: {exc}",
                     "analysis": {"table": pd.DataFrame(), "table_title": ""},

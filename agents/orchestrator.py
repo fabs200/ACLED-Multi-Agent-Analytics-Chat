@@ -45,7 +45,7 @@ def node_query_parser(state: GraphState) -> GraphState:
         params = parse_query(state["question"])
         return {**state, "query_params": params, "error": ""}
     except Exception as exc:
-        logger.error("[Graph] node_query_parser failed: %s", exc)
+        logger.error(f"[Graph] node_query_parser failed: {exc}")
         return {**state, "error": str(exc)}
 
 
@@ -55,7 +55,7 @@ def node_acled_api(state: GraphState) -> GraphState:
         df = fetch_data(state["query_params"])
         return {**state, "raw_df": df, "error": ""}
     except Exception as exc:
-        logger.error("[Graph] node_acled_api failed: %s", exc)
+        logger.error(f"[Graph] node_acled_api failed: {exc}")
         return {**state, "error": str(exc)}
 
 
@@ -65,7 +65,7 @@ def node_analyst(state: GraphState) -> GraphState:
         result = analyse(state["raw_df"], state["query_params"])
         return {**state, "analysis": result, "error": ""}
     except Exception as exc:
-        logger.error("[Graph] node_analyst failed: %s", exc)
+        logger.error(f"[Graph] node_analyst failed: {exc}")
         return {**state, "error": str(exc)}
 
 
@@ -75,14 +75,14 @@ def node_synthesizer(state: GraphState) -> GraphState:
         answer = synthesize(state["question"], state["analysis"])
         return {**state, "answer": answer, "error": ""}
     except Exception as exc:
-        logger.error("[Graph] node_synthesizer failed: %s", exc)
+        logger.error(f"[Graph] node_synthesizer failed: {exc}")
         return {**state, "error": str(exc)}
 
 
 def node_error(state: GraphState) -> GraphState:
     """Format a user-facing error message."""
     msg = state.get("error", "Unknown error")
-    logger.error("[Graph] error node triggered: %s", msg)
+    logger.error(f"[Graph] error node triggered: {msg}")
     answer = (
         f"⚠️ An error occurred while processing your request:\n\n"
         f"```\n{msg}\n```\n\n"
@@ -152,7 +152,7 @@ def run_pipeline(question: str) -> dict[str, Any]:
     -------
     Final GraphState dict containing at minimum ``answer`` and ``analysis``.
     """
-    logger.info("[Graph] run_pipeline: %s", question[:120])
+    logger.info(f"[Graph] run_pipeline: {question[:100]}")
     graph = build_graph()
     app = graph.compile()
     initial_state: GraphState = {"question": question, "error": ""}

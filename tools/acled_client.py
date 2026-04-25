@@ -36,7 +36,7 @@ def _fetch_token(grant_type: str = "password", refresh_token: str | None = None)
             raise ValueError("refresh_token required for grant_type=refresh_token")
         data["refresh_token"] = refresh_token
 
-    logger.info("Requesting ACLED OAuth2 token (grant_type=%s)", grant_type)
+    logger.info(f"Requesting ACLED OAuth2 token (grant_type={grant_type})")
     response = requests.post(
         settings.acled_token_url,
         headers={"Content-Type": "application/x-www-form-urlencoded"},
@@ -50,7 +50,7 @@ def _fetch_token(grant_type: str = "password", refresh_token: str | None = None)
     _token_cache["refresh_token"] = token_data.get("refresh_token")
     # expires_in is in seconds; subtract 60 s buffer
     _token_cache["expires_at"] = time.monotonic() + token_data.get("expires_in", 86400) - 60
-    logger.info("ACLED token acquired, valid for ~%ds", token_data.get("expires_in", 86400))
+    logger.info(f"ACLED token acquired, valid for ~{token_data.get('expires_in', 86400)}s")
 
 
 def _get_valid_token() -> str:
@@ -64,7 +64,7 @@ def _get_valid_token() -> str:
             _fetch_token(grant_type="refresh_token", refresh_token=_token_cache["refresh_token"])
             return _token_cache["access_token"]
         except requests.HTTPError as exc:
-            logger.warning("Token refresh failed (%s), re-authenticating...", exc)
+            logger.warning(f"Token refresh failed ({exc}), re-authenticating...")
 
     _fetch_token(grant_type="password")
     return _token_cache["access_token"]
@@ -94,7 +94,7 @@ def query_acled(params: dict[str, Any], max_pages: int = 5) -> list[dict[str, An
 
     for page in range(1, max_pages + 1):
         page_params = {**base_params, "page": page}
-        logger.debug("ACLED GET page=%d params=%s", page, {k: v for k, v in page_params.items() if k not in ("_format",)})
+        logger.debug(f"ACLED GET page={page} params={dict((k, v) for k, v in page_params.items() if k not in ('_format',))}")
 
         response = requests.get(
             settings.acled_base_url,
@@ -126,7 +126,7 @@ def query_acled(params: dict[str, Any], max_pages: int = 5) -> list[dict[str, An
 
         rows = body.get("data", [])
         all_rows.extend(rows)
-        logger.info("ACLED page=%d fetched %d rows (total so far: %d)", page, len(rows), len(all_rows))
+        logger.info(f"ACLED page={page} fetched {len(rows)} rows (total so far: {len(all_rows)})")
 
         if len(rows) < 5000:
             # Last page reached

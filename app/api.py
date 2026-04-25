@@ -38,7 +38,7 @@ def create_app() -> FastAPI:
 
     @application.post("/chat", response_model=ChatResponse)
     def chat(request: ChatRequest) -> ChatResponse:
-        logger.info("API /chat: %s", request.question[:120])
+        logger.info(f"API /chat: {request.question[:120]}")
         if not request.question.strip():
             raise HTTPException(status_code=400, detail="question must not be empty")
         state = run_pipeline(request.question)

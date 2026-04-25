@@ -45,7 +45,7 @@ def analyse(df: pd.DataFrame, params: dict[str, Any]) -> dict[str, Any]:
     - ``table_title``: str describing the table
     """
     question_type = params.get("question_type", "summary")
-    logger.info("Analyst: question_type=%s, df_shape=%s", question_type, df.shape)
+    logger.info(f"Analyst: question_type={question_type}, df_shape={df.shape}")
 
     result: dict[str, Any] = {
         "question_type": question_type,

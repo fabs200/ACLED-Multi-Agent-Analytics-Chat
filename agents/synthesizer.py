@@ -70,8 +70,8 @@ def synthesize(question: str, analysis: dict[str, Any]) -> str:
         HumanMessage(content=f"Question: {question}\n\nData:\n{context}"),
     ]
 
-    logger.info("Synthesizer: generating answer for question — %s", question[:120])
+    logger.info(f"Synthesizer: generating answer for question — {question[:120]}")
     response = llm.invoke(messages)
     answer = response.content.strip()
-    logger.info("Synthesizer: answer generated (%d chars)", len(answer))
+    logger.info(f"Synthesizer: answer generated ({len(answer)} chars)")
     return answer

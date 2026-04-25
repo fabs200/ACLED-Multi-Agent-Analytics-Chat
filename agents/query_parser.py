@@ -64,7 +64,7 @@ def parse_query(question: str) -> dict[str, Any]:
         HumanMessage(content=question),
     ]
 
-    logger.info("QueryParser: parsing question — %s", question[:120])
+    logger.info(f"QueryParser: parsing question — {question[:120]}")
     response = llm.invoke(messages)
     raw = response.content.strip()
 
@@ -78,7 +78,7 @@ def parse_query(question: str) -> dict[str, Any]:
     try:
         params = json.loads(raw)
     except json.JSONDecodeError as exc:
-        logger.warning("QueryParser: JSON parse failed (%s), using fallback", exc)
+        logger.warning(f"QueryParser: JSON parse failed ({exc}), using fallback")
         params = {"question_type": "summary"}
 
     # Ensure fields always contains the minimum required set
@@ -88,5 +88,5 @@ def parse_query(question: str) -> dict[str, Any]:
     params["fields"] = merged
     params.setdefault("question_type", "summary")
 
-    logger.info("QueryParser: result — %s", params)
+    logger.info(f"QueryParser: result — {params}")
     return params

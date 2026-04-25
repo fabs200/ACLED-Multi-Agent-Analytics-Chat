@@ -28,7 +28,7 @@ def to_dataframe(rows: list[dict[str, Any]]) -> pd.DataFrame:
         df[FATALITIES_COL] = pd.to_numeric(df[FATALITIES_COL], errors="coerce").fillna(0).astype(int)
     if YEAR_COL in df.columns:
         df[YEAR_COL] = pd.to_numeric(df[YEAR_COL], errors="coerce")
-    logger.debug("DataFrame created: %d rows, %d columns", len(df), len(df.columns))
+    logger.debug(f"DataFrame created: {len(df)} rows, {len(df.columns)} columns")
     return df
 
 

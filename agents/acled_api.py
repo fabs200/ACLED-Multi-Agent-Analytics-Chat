@@ -62,7 +62,7 @@ def fetch_data(params: dict[str, Any]) -> pd.DataFrame:
     if "fields" in params:
         api_params["fields"] = "|".join(params["fields"])
 
-    logger.info("ACLEDApiAgent: querying with api_params=%s", api_params)
+    logger.info(f"ACLEDApiAgent: querying with api_params={api_params}")
 
     if not api_params:
         logger.warning("ACLEDApiAgent: no filters provided — query may return very large dataset, capping to 1 page")
@@ -70,5 +70,5 @@ def fetch_data(params: dict[str, Any]) -> pd.DataFrame:
 
     rows = query_acled(api_params)
     df = to_dataframe(rows)
-    logger.info("ACLEDApiAgent: received %d rows", len(df))
+    logger.info(f"ACLEDApiAgent: received {len(df)} rows")
     return df
