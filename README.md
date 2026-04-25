@@ -2,7 +2,7 @@
 
 A compact, production-ready multi-agent AI application for querying the [ACLED conflict database](https://acleddata.com) in natural language.
 
-Built with **LangGraph**, **OpenAI GPT-4o-mini**, **FastAPI**, and **Streamlit** as a portfolio project demonstrating state-of-the-art AI system design.
+Built with **LangGraph**, **OpenAI GPT-4o-mini**, **FastAPI**, and **Streamlit**.
 
 ---
 
@@ -15,29 +15,28 @@ User Question (natural language)
 ┌──────────────────────────────────────────────────────────┐
 │                   LangGraph StateGraph                   │
 │                                                          │
-│  ┌──────────────┐    ┌──────────────┐                   │
-│  │ QueryParser  │───▶│  ACLEDApi    │                   │
-│  │    Agent     │    │    Agent     │                   │
-│  │              │    │              │                   │
-│  │ NL → params  │    │ OAuth2 GET   │                   │
-│  └──────────────┘    │ + pagination │                   │
-│                      └──────┬───────┘                   │
+│  ┌──────────────┐    ┌──────────────┐                    │
+│  │ QueryParser  │───▶│  ACLEDApi    │                    │
+│  │    Agent     │    │    Agent     │                    │
+│  │              │    │              │                    │
+│  │ NL → params  │    │ OAuth2 GET   │                    │
+│  └──────────────┘    │ + pagination │                    │
+│                      └──────┬───────┘                    │
 │                             │                            │
-│                      ┌──────▼───────┐                   │
-│                      │   Analyst    │                   │
-│                      │    Agent     │                   │
-│                      │              │                   │
-│                      │ Pandas agg.  │                   │
-│                      └──────┬───────┘                   │
+│                      ┌──────▼───────┐                    │
+│                      │   Analyst    │                    │
+│                      │    Agent     │                    │
+│                      │              │                    │
+│                      │ Pandas agg.  │                    │
+│                      └──────┬───────┘                    │
 │                             │                            │
-│                      ┌──────▼───────┐                   │
-│                      │ Synthesizer  │                   │
-│                      │    Agent     │                   │
-│                      │              │                   │
-│                      │ LLM answer   │                   │
-│                      └──────────────┘                   │
+│                      ┌──────▼───────┐                    │
+│                      │ Synthesizer  │                    │
+│                      │    Agent     │                    │
+│                      │              │                    │
+│                      │ LLM answer   │                    │
+│                      └──────────────┘                    │
 │                                                          │
-│  (any node failure → error node → user-friendly message) │
 └──────────────────────────────────────────────────────────┘
         │
         ▼
@@ -84,9 +83,9 @@ User Question (natural language)
 ## Prerequisites
 
 - Python 3.12+
-- A **myACLED account** (free) — register at https://acleddata.com/myacled
+- A **myACLED account** — registration at https://acleddata.com/myacled
 - An **OpenAI API key** — https://platform.openai.com/api-keys
-- Docker (optional, for containerised run)
+- Docker
 
 ---
 
@@ -98,20 +97,19 @@ User Question (natural language)
 git clone https://github.com/fabs200/ACLED-Multi-Agent-Analytics-Chat.git
 cd ACLED-Multi-Agent-Analytics-Chat
 python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ### 2. Configure credentials
 
-Create a `.env` file (do **not** commit it):
+Create a `.env`:
 
 ```bash
 cp .env.example .env
-# then edit .env with your credentials
 ```
 
-Required values in `.env`:
+set values in `.env`:
 
 ```
 ACLED_EMAIL=your_email@example.com
@@ -119,15 +117,15 @@ ACLED_PASSWORD=your_acled_password
 OPENAI_API_KEY=sk-...
 ```
 
-### 3. Run (Streamlit UI)
+### 3a. Run (Streamlit)
 
 ```bash
 python main.py
 ```
 
-Open http://localhost:8501 in your browser.
+accessable via http://localhost:8501
 
-### 4. Run (REST API)
+### 3b. Run (REST API)
 
 ```bash
 python main.py --api
@@ -135,18 +133,15 @@ python main.py --api
 uvicorn app.api:app --reload
 ```
 
-API docs available at http://localhost:8000/docs
+API docs: http://localhost:8000/docs
 
-### 5. Run with Docker
+### 3c. Run (Docker)
 
+#### Build and start
 ```bash
-# Build and start
 docker compose up --build
-
-# Open http://localhost:8501
 ```
-
-> **Note:** make sure `.env` exists before running Docker.
+accessable via http://localhost:8501
 
 ---
 
@@ -202,8 +197,6 @@ ACLED-Multi-Agent-Analytics-Chat/
 
 ---
 
-## Data Source
+## Licence
 
-This project uses the [ACLED API](https://acleddata.com/acled-api-documentation) under ACLED's terms of use.
-ACLED data covers political violence and protest events globally since 1997.
-Access is free after registration at [myACLED](https://acleddata.com/myacled).
+TODO
