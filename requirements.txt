@@ -1,0 +1,24 @@
+# Core LLM & Agent framework
+langgraph==1.1.9
+langchain-openai==1.2.1
+
+# API & Web
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+requests==2.32.3
+httpx==0.28.1
+
+# Frontend
+streamlit==1.45.1
+
+# Data
+pandas==2.2.3
+tabulate==0.9.0
+
+# Config
+pydantic-settings==2.9.1
+python-dotenv==1.1.0
+
+# Testing
+pytest==8.3.5
+pytest-mock==3.14.0
